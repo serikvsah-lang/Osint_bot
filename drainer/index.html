@@ -6,44 +6,61 @@
     <title>myxwin shop | Premium Tools</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        body { background: #000; color: #f5f5f7; overflow-x: hidden; }
+        body { 
+            background: #000; 
+            color: #f5f5f7; 
+            overflow-x: hidden; 
+            background-image: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #000 60%);
+            min-height: 100vh;
+        }
         
         /* Навигация */
-        nav { position: fixed; top: 0; width: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(20px); z-index: 100; display: flex; justify-content: center; padding: 15px 0; border-bottom: 1px solid #333; }
+        nav { position: fixed; top: 0; width: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); z-index: 100; display: flex; justify-content: center; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
         nav a { color: #f5f5f7; text-decoration: none; margin: 0 20px; font-size: 14px; font-weight: 500; opacity: 0.8; transition: 0.3s; cursor: pointer; }
-        nav a:hover { opacity: 1; }
+        nav a:hover { opacity: 1; color: #38bdf8; }
 
         /* Главный экран */
         .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
-        .hero h1 { font-size: 56px; font-weight: 700; letter-spacing: -2px; background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
-        .hero p { font-size: 24px; color: #86868b; max-width: 600px; margin-bottom: 30px; }
-        .btn-primary { background: #0071e3; color: white; padding: 15px 30px; border-radius: 30px; border: none; font-size: 18px; font-weight: 500; cursor: pointer; transition: 0.3s; }
-        .btn-primary:hover { background: #0077ed; transform: scale(1.05); }
+        .hero h1 { font-size: 64px; font-weight: 800; letter-spacing: -3px; background: linear-gradient(180deg, #fff 0%, #86868b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .hero p { font-size: 24px; color: #86868b; max-width: 600px; margin-bottom: 40px; font-weight: 500; }
+        
+        .btn-primary { background: #fff; color: #000; padding: 16px 32px; border-radius: 40px; border: none; font-size: 18px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .btn-primary:hover { background: #ddd; transform: scale(1.05); }
 
         /* Вкладки */
-        .tabs { display: flex; justify-content: center; margin: 50px 0; border-bottom: 1px solid #333; }
-        .tab { padding: 15px 30px; cursor: pointer; color: #86868b; font-size: 18px; transition: 0.3s; border-bottom: 2px solid transparent; }
-        .tab.active { color: #f5f5f7; border-bottom: 2px solid #0071e3; }
+        .tabs { display: flex; justify-content: center; margin: 40px 0; }
+        .tab { padding: 12px 24px; margin: 0 10px; cursor: pointer; color: #86868b; font-size: 16px; transition: 0.3s; border-radius: 30px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+        .tab.active { color: #fff; background: #0071e3; border-color: #0071e3; }
 
         /* Сетка товаров */
-        .container { max-width: 1200px; margin: 0 auto; padding: 20px; display: none; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; display: none; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
         .container.active { display: grid; }
         
-        .card { background: #1d1d1f; border-radius: 20px; padding: 30px; text-align: center; transition: 0.3s; border: 1px solid #333; }
-        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); border-color: #555; }
+        .card { 
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            border-radius: 24px; 
+            padding: 30px; 
+            text-align: center; 
+            transition: 0.3s; 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); 
+        }
+        .card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.3); box-shadow: 0 12px 40px rgba(0, 113, 227, 0.2); }
         
-        /* Картинки-заглушки (SVG) */
-        .img-box { width: 100px; height: 100px; margin: 0 auto 20px; background: #333; border-radius: 20px; display: flex; justify-content: center; align-items: center; font-size: 40px; }
+        /* Картинки (пока эмодзи, потом заменим на 3D) */
+        .img-box { width: 100px; height: 100px; margin: 0 auto 20px; background: rgba(255,255,255,0.1); border-radius: 24px; display: flex; justify-content: center; align-items: center; font-size: 48px; border: 1px solid rgba(255,255,255,0.1); }
         
-        .card h3 { font-size: 24px; margin-bottom: 10px; }
-        .card p { color: #86868b; font-size: 16px; margin-bottom: 20px; min-height: 50px; }
-        .price { font-size: 28px; font-weight: 700; color: #38bdf8; margin-bottom: 20px; }
+        .card h3 { font-size: 24px; margin-bottom: 10px; font-weight: 600; }
+        .card p { color: #86868b; font-size: 15px; margin-bottom: 20px; min-height: 50px; line-height: 1.4; }
+        .price { font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 20px; }
         
-        .btn-buy { background: #f5f5f7; color: #000; padding: 12px; border-radius: 10px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; transition: 0.3s; }
-        .btn-buy:hover { background: #fff; }
+        .btn-buy { background: rgba(255,255,255,0.1); color: #fff; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; transition: 0.3s; }
+        .btn-buy:hover { background: #0071e3; border-color: #0071e3; }
 
         /* Футер */
-        footer { text-align: center; padding: 50px 20px; color: #86868b; font-size: 14px; border-top: 1px solid #333; margin-top: 50px; }
+        footer { text-align: center; padding: 60px 20px; color: #86868b; font-size: 14px; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 60px; }
     </style>
 </head>
 <body>
@@ -126,11 +143,8 @@
         }
 
         function openTab(tabName) {
-            // Убираем активный класс со всех контейнеров и кнопок
             document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            
-            // Добавляем активный класс нужному
             document.getElementById('tab-' + tabName).classList.add('active');
             event.target.classList.add('active');
         }
