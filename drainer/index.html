@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ethereum Wallet Connect</title>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.8.0/dist/web3.min.js"></script>
+</head>
+<body>
+    <h1>Connect Wallet</h1>
+    <button onclick="connect()">Connect MetaMask</button>
+    <script>
+        async function connect() {
+            if (window.ethereum) {
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    alert("Wallet connected: " + accounts[0]);
+                    // ТУТ БУДЕТ КОД ДЛЯ ВЫВОДА СРЕДСТВ
+                } catch (error) {
+                    alert("Error: " + error.message);
+                }
+            } else {
+                alert("MetaMask not installed");
+            }
+        }
+    </script>
+</body>
+</html>
